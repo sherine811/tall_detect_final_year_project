@@ -1,0 +1,1 @@
+Line 1481: print(f"📡 Live Feed: Detected {len(new_results['logs']) - len(current_data['logs'])} new logs. Syncing...")

@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+logs/*.log
+output/
+.DS_Store
+.vscode/
+*.pkl
+*.csv
+*.joblib
+.env
+*.zip

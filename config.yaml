@@ -1,0 +1,204 @@
+# TALL-Detect Configuration
+# Paths, parameters, thresholds, model settings
+
+# ============ PATHS ============
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  tampered_data: "data/tampered"
+  output: "output"
+  models: "models"
+
+# ============ LOGGING ============
+logging:
+  level: "INFO"
+  format: "[%(levelname)s] %(asctime)s - %(name)s - %(message)s"
+  save_logs: true
+  log_file: "output/tall_detect.log"
+
+# ============ DATA INGESTION ============
+ingestion:
+  raw_log_files:
+    - "system/bgl.log"
+    - "system/hdfs.log"
+    - "application/openstack.log"
+    - "cloud/cloudtrail.jsonl"
+  
+  # Batch size for processing
+  batch_size: 1000
+  
+  # Keep original log metadata
+  preserve_order: true
+  
+  # Global time alignment
+  global_sort: true
+
+# ============ PREPROCESSING ============
+preprocessing:
+  # Representative sampling
+  deduplication: true
+
+  # Masking/Normalization
+  mask_ip: true
+  mask_numbers: true
+  mask_hex: true
+  lowercase: false
+  
+  # Template extraction
+  extract_templates: true
+  template_min_count: 5
+  template_match_threshold: 0.8
+  
+  # Regex patterns for extraction
+  timestamp_pattern: '\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|\d{10}'
+  
+  # Tokens to normalize
+  normalizations:
+    "IP": '\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b'
+    "NUM": '\b[0-9]+\b'
+    "HEX": '0x[0-9a-fA-F]+'
+    "ALPHANUM": '[a-zA-Z0-9]{32,}'  # hash-like strings
+
+  # LLM Parsing Settings
+  llm_parsing:
+    enabled: true  # Set to true to enable
+    provider: "local"  # "local" or "openai"
+    model_name: "google/flan-t5-small"  # Small model for demo/testing
+    api_key: ""  # Required if provider is "openai"
+    max_length: 128
+    prompt_template: |
+      Parse the following log into JSON format with keys: timestamp, level, source, message.
+      Log: {log_content}
+
+# ============ NORMALIZATION & EMBEDDINGS ============
+embedding:
+  # Sentence transformer model
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  model_dimension: 384
+  
+  # Caching
+  cache_embeddings: true
+  cache_dir: "models/embeddings_cache"
+  
+  # Temporal encoding
+  temporal_embedding_dim: 32
+  include_temporal: true
+  
+  # Cross-system encoding
+  cross_system_embedding_dim: 16
+  include_cross_system: true
+
+# ============ DETECTION ============
+detection:
+  # Deletion detection
+  deletion:
+    enabled: true
+    timestamp_gap_threshold: 60  # seconds
+    sequence_gap_threshold: 5    # consecutive logs
+  
+  # Reordering detection
+  reordering:
+    enabled: true
+    temporal_consistency_threshold: 0.5
+    similarity_threshold: 0.7
+  
+  # Injection detection
+  injection:
+    enabled: true
+    anomaly_threshold: 0.6
+    similarity_window: 10
+    isolation_forest_contamination: 0.1
+  
+  # Semantic tampering detection
+  semantic:
+    enabled: true
+    template_mismatch_threshold: 0.6
+    embedding_distance_threshold: 0.5
+  
+  # Cross-system behavioral (Eq 4)
+  cross_system:
+    enabled: true
+    tau: 60      # Correlation time window (seconds)
+    alpha: 0.3   # Co-occurrence likelihood threshold
+
+# ============ FUSION ============
+fusion:
+  # Scoring weights (Optimized as per Section 5.3)
+  weight_semantic: 0.34
+  weight_structural: 0.22  # Was weight_injection
+  weight_temporal: 0.28
+  weight_cross_system: 0.16
+  
+  # Aggregation method
+  aggregation_method: "weighted_sum"
+  
+  # Final tampering threshold (theta)
+  tamper_score_threshold: 0.25
+
+# ============ SEMI-SUPERVISED LEARNING ============
+semi_supervised:
+  enabled: true
+  model_type: "autoencoder"  # or "contrastive_learning"
+  
+  # Autoencoder
+  autoencoder:
+    hidden_dim: 128
+    latent_dim: 32
+    epochs: 10  # Reduced for demo speed (was 50)
+    learning_rate: 0.001
+    contamination: 0.05
+  
+  # Training data split
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# ============ EXPLANATION ============
+explanation:
+  enabled: true
+  use_llm: true  # Set to true for LLM-based explanations
+  provider: "local"  # local or openai
+  model_name: "google/flan-t5-small"  # Using small for performance
+  max_length: 150
+  prompt_template: "Explain why this log entry is considered tampered. Log: {log_content}. Detection Reason: {reason}. Tampering Type: {tampering_type}. Generate a concise, human-readable forensic explanation."
+  
+  # Template-based explanation
+  use_templates: true
+  
+  # Verbosity level
+  verbosity: "high"  # "low", "medium", "high"
+
+# ============ EVALUATION & METRICS ============
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "confusion_matrix"
+  
+  # Comparison against baselines
+  compare_baselines: true
+  baseline_methods:
+    - "isolation_forest"
+    - "local_outlier_factor"
+    - "statistical"
+
+# ============ DASHBOARD ============
+dashboard:
+  enabled: true
+  port: 8050
+  host: "0.0.0.0"
+  debug: true
+  
+  # Plots to include
+  plots:
+    - "tamper_score_distribution"
+    - "detection_by_type"
+    - "temporal_analysis"
+    - "cross_source_comparison"
+    - "embedding_projection"
+
+# ============ RANDOM SEED ============
+random_seed: 42

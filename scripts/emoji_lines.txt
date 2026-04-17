@@ -1,0 +1,46 @@
+Line 213: html.H1("🛡️ TALL-Detect", className="fade-in", style={"color": "white", "marginBottom": "5px", "textAlign": "center"}),
+Line 221: dcc.Input(id="login-pass", type="password", placeholder="••••••••", style={"width": "100%", "padding": "12px", "marginBottom": "25px", "background": "rgba(255,255,255,0.05)", "border": "1px solid var(--border-color)", "color": "white", "borderRadius": "8px"}),
+Line 285: html.A("← Back to Login", id="go-login-btn", n_clicks=0,
+Line 297: html.H2("🛡️ TALL-SOC", style={"color": "var(--accent-blue)", "margin": "0", "fontWeight": "800"}),
+Line 329: html.H2("🔬 TALL-LAB", style={"color": "white", "margin": "0", "fontWeight": "800"}),
+Line 664: "Status": "🚨 TAMPERED (Outlier)" if is_tampered else "🟢 Normal Behavior",
+Line 677: "🟢 Normal Behavior": "#2ecc71", # Green
+Line 678: "🚨 TAMPERED (Outlier)": "#e74c3c" # Red
+Line 765: html.H4("❌ No Matches Found", style={"color": "#c62828"}),
+Line 782: html.Strong("🚨 CRITICAL ALERT: "),
+Line 790: html.Strong("⚠️ SECURITY WARNING: "),
+Line 798: content.append(html.H4(f"📊 Dataset Analytics for '{search_value}'", style={"marginTop": 0}))
+Line 837: content.append(html.H5(f"🔎 First Match Detail (Index {first_idx})"))
+Line 846: msg = "⚠️ TAMPERED" if (fs_first and fs_first.is_tampered) else "✅ NORMAL"
+Line 911: "TIMESTAMP": getattr(log, 'timestamp', '—'),
+Line 913: "TAMPER": "🚨 ALERT" if fs.is_tampered else "SAFE",
+Line 915: "TYPE": flag.tampering_type if flag else "—",
+Line 985: "Detected_Attack": flag.tampering_type if flag else "—",
+Line 1099: return current_tags, "⚠️ Please enter an index and select a status.", {"color": "#e65100"}
+Line 1113: msg = f"✅ Tag '{status}' applied to Index {index} and saved to disk."
+Line 1116: return current_tags, f"❌ Error saving tag: {e}", {"color": "#d32f2f"}
+Line 1243: html.H4("⚠️ ML Pipeline Not Available", style={"color": "var(--accent-yellow)"}),
+Line 1253: pipeline_steps.append(("✅ Ingestion Filter Passed", True))
+Line 1259: pipeline_steps.append(("✅ LLM Parser Tokenized Output", True))
+Line 1267: pipeline_steps.append(("✅ Transformer Encoding Generated", True))
+Line 1273: semi_rald_status = "⚠️ SEMI-RALD Model Not Trained"
+Line 1278: semi_rald_status = "✅ SEMI-RALD Manifold Comparison Complete"
+Line 1282: pipeline_steps.append(("⚠️ SEMI-RALD Using Baseline", False))
+Line 1285: pipeline_steps.append(("⚠️ SEMI-RALD Model Not Available", False))
+Line 1357: html.H4("🔬 Pipeline Execution Trace", className="stat-label",
+Line 1374: html.H4("📋 Parsed Structure", className="stat-label",
+Line 1387: html.H4("🧠 Multi-Signal Fusion Analysis", className="stat-label",
+Line 1423: html.Span("STATUS: " + ("🚨 TAMPERED" if is_tampered else "✅ SAFE"),
+Line 1433: html.H4("🤖 AI Forensic Explanation", className="stat-label",
+Line 1440: html.B("📊 SEMI-RALD Reconstruction Error: ",
+Line 1446: html.B("⚡ Recommended Action: ",
+Line 1458: html.H4("❌ Analysis Error", style={"color": "var(--accent-red)"}),
+Line 1481: print(f"📡 Live Feed: Detected {len(new_results['logs']) - len(current_data['logs'])} new logs. Syncing...")
+Line 1616: html.H3("🧮 Embeddings Generation (Vectorization)", style={"color": "white", "marginBottom": "20px"}),
+Line 1664: html.H2("🧮 Logic & Scoring Analysis", style={"fontWeight": "700"}),
+Line 1676: html.Span("0.4 ", style={"color": "var(--accent-blue)"}), "× Semantic + ",
+Line 1677: html.Span("0.3 ", style={"color": "var(--accent-yellow)"}), "× Temporal + ",
+Line 1678: html.Span("0.2 ", style={"color": "var(--accent-red)"}), "× Injection + ",
+Line 1679: html.Span("0.1 ", style={"color": "gray"}), "× Cross-Sys"
+Line 1691: html.H3("🔴 Live Calculation Example"),
+Line 1736: html.H2("🧠 AI Brain View: Search & Identify", style={"fontWeight": "700"}),

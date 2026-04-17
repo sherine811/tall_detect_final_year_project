@@ -1,0 +1,1 @@
+"""TALL-Detect Normalization Module"""
